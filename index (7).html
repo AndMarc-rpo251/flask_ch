@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastAPI CRUD</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+    <main class="container">
+        <h1>Мои предметы</h1>
+
+        <section class="user-card">
+            <h2>Пользователь: {{ user.name }}</h2>
+            <p>Email: {{ user.email }}</p>
+            <p>Количество предметов: {{ user.items|length }}</p>
+        </section>
+
+        <section>
+            <h2>Список предметов</h2>
+            <div class="items">
+                {% for item in user.items %}
+                <article class="item-card">
+                    <h3>{{ item.name }}</h3>
+                    <p>{{ item.description }}</p>
+                    <p class="price">{{ "%.2f"|format(item.price) }} ₽</p>
+                    <form method="post" action="/items/{{ item.id }}/delete">
+                        <button class="delete-button" type="submit">Удалить</button>
+                    </form>
+                </article>
+                {% else %}
+                <p>Предметов пока нет.</p>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="panel">
+            <h2>Добавить предмет</h2>
+            <form method="post" action="/items" class="form">
+                <label>Название
+                    <input type="text" name="name" required>
+                </label>
+                <label>Цена
+                    <input type="number" name="price" min="0" step="0.01" required>
+                </label>
+                <label>Описание
+                    <input type="text" name="description">
+                </label>
+                <button type="submit">Добавить</button>
+            </form>
+        </section>
+
+        <section class="panel">
+            <h2>Загрузка изображения</h2>
+            <form method="post" action="/upload" enctype="multipart/form-data" class="form">
+                <input type="file" name="file" accept=".png,.jpg,.jpeg" required>
+                <button type="submit">Загрузить файл</button>
+            </form>
+            <p class="hint">Поддерживаются PNG и JPG. Файлы сохраняются в папку uploads.</p>
+        </section>
+    </main>
+</body>
+</html>

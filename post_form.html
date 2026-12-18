@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block title %}{% if post %}Редактировать пост{% else %}Новый пост{% endif %}{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>{% if post %}Редактировать пост{% else %}Новый пост{% endif %}</h1>
+  <form method="post">
+    <label>Название<input name="title" maxlength="200" value="{{ post.title if post else '' }}" required></label>
+    <label>Текст<textarea name="content" rows="8" required>{{ post.content if post else '' }}</textarea></label>
+    <label>Теги через запятую<input name="tags" value="{{ tags }}" placeholder="учёба, python, flask"></label>
+    <p class="hint">До 10 тегов. Например: python, flask, новости</p>
+    <button class="primary" type="submit">Сохранить</button>
+  </form>
+</div>
+{% endblock %}

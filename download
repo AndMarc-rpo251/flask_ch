@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local settings and secrets
+.env
+.env.*
+
+# IDE
+.idea/
+.vscode/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local databases and runtime data
+*.sqlite
+*.sqlite3
+*.db
+instance/
+fastapi_crud/uploads/*
+!fastapi_crud/uploads/.gitkeep
